@@ -1,0 +1,109 @@
+from docx import Document
+from docx.shared import Inches, Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+# Crear documento base
+doc = Document()
+
+# Configurar márgenes
+sections = doc.sections
+for section in sections:
+    section.top_margin = Inches(1.18)    # 3 cm
+    section.bottom_margin = Inches(1.18)
+    section.left_margin = Inches(1.57)   # 4 cm
+    section.right_margin = Inches(0.98)  # 2.5 cm
+
+# Estilo general
+style = doc.styles['Normal']
+font = style.font
+font.name = 'Times New Roman'
+font.size = Pt(12)
+
+# Portada
+title = doc.add_paragraph("NOMBRE DE LA UNIVERSIDAD", style='Normal')
+title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+title.runs[0].bold = True
+
+doc.add_paragraph("")
+subtitle = doc.add_paragraph("FACULTAD / ESCUELA", style='Normal')
+subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+doc.add_paragraph("")
+tesis_title = doc.add_paragraph("TÍTULO DE LA TESIS", style='Normal')
+tesis_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+tesis_title.runs[0].bold = True
+tesis_title.runs[0].font.size = Pt(14)
+
+doc.add_paragraph("")
+author = doc.add_paragraph("T E S I S  P R E S E N T A D A  P O R", style='Normal')
+author.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+name = doc.add_paragraph("Zaira Karina López Razo", style='Normal')
+name.alignment = WD_ALIGN_PARAGRAPH.CENTER
+name.runs[0].bold = True
+
+doc.add_paragraph("")
+degree = doc.add_paragraph("PARA OBTENER EL TÍTULO DE:", style='Normal')
+degree.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+program = doc.add_paragraph("LICENCIATURA EN EDUCACIÓN PRIMARIA", style='Normal')
+program.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+doc.add_paragraph("")
+place = doc.add_paragraph("Ciudad de México, 2025", style='Normal')
+place.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+# Nueva sección: Capítulo I
+doc.add_page_break()
+chapter = doc.add_paragraph("CAPÍTULO I. INTRODUCCIÓN", style='Normal')
+chapter.runs[0].bold = True
+chapter.runs[0].font.size = Pt(13)
+
+p = doc.add_paragraph(
+    "En este capítulo se presenta la introducción de la tesis, "
+    "explicando los antecedentes, la justificación del tema, "
+    "los objetivos y la estructura general del trabajo."
+)
+p.paragraph_format.line_spacing = 1.5
+p.paragraph_format.first_line_indent = Inches(0.49)
+p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+
+# Guardar documento
+doc.save("plantillas/plantilla_tesis_mexicana.docx")
+print("✅ Plantilla de tesis generada en la carpeta /plantillas/")
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
